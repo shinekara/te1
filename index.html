@@ -3,55 +3,75 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Web Pengenalan</title>
 
 <style>
+
 *{
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family:'Segoe UI', sans-serif;
+    font-family:'Segoe UI',sans-serif;
 }
 
 body{
     min-height:100vh;
-    background: linear-gradient(135deg, #000000, #001f3f, #007BFF);
+    background:linear-gradient(135deg,#000000,#001f3f,#007BFF);
     color:white;
 }
 
 .container{
     width:90%;
-    max-width:1000px;
+    max-width:1100px;
     margin:auto;
     padding:40px 20px;
 }
 
-.hero{
-    background: rgba(255,255,255,0.05);
-    backdrop-filter: blur(10px);
+.page{
+    display:none;
+    animation:fade .4s ease;
+}
+
+.page.active{
+    display:block;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.box{
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(10px);
     border:1px solid rgba(255,255,255,0.1);
     border-radius:20px;
     padding:40px;
+    box-shadow:0 0 25px rgba(0,123,255,0.4);
+}
+
+h1{
+    color:#66b3ff;
     text-align:center;
-    box-shadow:0 0 20px rgba(0,123,255,0.4);
+    margin-bottom:20px;
 }
 
-.hero h1{
-    font-size:3rem;
-    margin-bottom:15px;
-    color:#4da6ff;
-}
-
-.hero p{
-    font-size:1.1rem;
+p{
     line-height:1.8;
-    color:#e0e0e0;
+    color:#e5e5e5;
 }
 
 .options{
-    margin-top:40px;
+    margin-top:30px;
     display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
     gap:20px;
 }
 
@@ -61,13 +81,13 @@ body{
     border-radius:15px;
     padding:25px;
     text-align:center;
-    transition:0.3s;
     cursor:pointer;
+    transition:.3s;
 }
 
 .card:hover{
     transform:translateY(-8px);
-    box-shadow:0 0 20px rgba(0,123,255,0.5);
+    box-shadow:0 0 20px rgba(0,123,255,.5);
 }
 
 .card h3{
@@ -76,69 +96,178 @@ body{
 }
 
 .card p{
-    color:#ddd;
+    font-size:14px;
 }
 
-footer{
-    text-align:center;
-    margin-top:40px;
-    color:#bbb;
+.form-container{
+    display:flex;
+    justify-content:center;
+    margin-top:25px;
 }
+
+.form-link{
+    width:260px;
+}
+
+.button{
+    display:inline-block;
+    margin-top:25px;
+    padding:12px 24px;
+    background:#007BFF;
+    color:white;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.button:hover{
+    background:#005fd1;
+}
+
 </style>
 </head>
 <body>
 
 <div class="container">
 
-    <div class="hero">
+    <!-- BERANDA -->
+    <section id="home" class="page active">
 
-        <!-- UBAH DI SINI (JUDUL) -->
-        <h1>Teknologi Kecerdasan Buatan</h1>
+        <div class="box">
 
-        <!-- UBAH DI SINI (ISI PENGENALAN) -->
-        <p>
-            Kecerdasan Buatan (Artificial Intelligence atau AI) adalah teknologi
-            yang memungkinkan komputer meniru kemampuan berpikir manusia.
-            AI digunakan dalam berbagai bidang seperti pendidikan, kesehatan,
-            industri, dan hiburan untuk membantu menyelesaikan berbagai tugas
-            secara lebih cepat dan efisien.
-        </p>
+            <!-- UBAH JUDUL -->
+            <h1>Teknologi Kecerdasan Buatan</h1>
 
-    </div>
+            <!-- UBAH DESKRIPSI -->
+            <p>
+                Kecerdasan Buatan (Artificial Intelligence atau AI)
+                adalah teknologi yang memungkinkan komputer meniru
+                kemampuan berpikir manusia. Teknologi ini telah
+                digunakan dalam berbagai bidang seperti pendidikan,
+                kesehatan, industri, hiburan, dan transportasi.
+            </p>
 
-    <div class="options">
+            <div class="options">
 
-        <!-- KOLOM PILIHAN 1 -->
-        <div class="card">
-            <h3>Sejarah</h3>
-            <p>Pelajari perkembangan AI dari masa ke masa.</p>
+                <div class="card" data-page="sejarah">
+                    <h3>📜 Sejarah</h3>
+                    <p>Pelajari sejarah perkembangan AI.</p>
+                </div>
+
+                <div class="card" data-page="manfaat">
+                    <h3>💡 Manfaat</h3>
+                    <p>Ketahui manfaat AI dalam kehidupan.</p>
+                </div>
+
+                <div class="card" data-page="penerapan">
+                    <h3>⚙️ Penerapan</h3>
+                    <p>Lihat contoh penggunaan AI.</p>
+                </div>
+
+                <div class="card" data-page="masaDepan">
+                    <h3>🚀 Masa Depan</h3>
+                    <p>Prediksi perkembangan AI di masa depan.</p>
+                </div>
+
+            </div>
+
+            <!-- FORMULIR -->
+            <div class="form-container">
+
+                <div class="card form-link"
+                     data-url="https://forms.gle/LINK_GOOGLE_FORM_KAMU">
+
+                    <h3>📝 Isi Formulir</h3>
+                    <p>Klik untuk membuka Google Form.</p>
+
+                </div>
+
+            </div>
+
         </div>
 
-        <!-- KOLOM PILIHAN 2 -->
-        <div class="card">
-            <h3>Manfaat</h3>
-            <p>Ketahui berbagai manfaat AI dalam kehidupan.</p>
+    </section>
+
+    <!-- SEJARAH -->
+    <section id="sejarah" class="page">
+
+        <div class="box">
+
+            <h1>📜 Sejarah AI</h1>
+
+            <p>
+                Isi materi sejarah dapat kamu ubah di sini.
+            </p>
+
+            <button class="button back-btn">
+                Kembali ke Beranda
+            </button>
+
         </div>
 
-        <!-- KOLOM PILIHAN 3 -->
-        <div class="card">
-            <h3>Penerapan</h3>
-            <p>Lihat contoh penggunaan AI di berbagai bidang.</p>
+    </section>
+
+    <!-- MANFAAT -->
+    <section id="manfaat" class="page">
+
+        <div class="box">
+
+            <h1>💡 Manfaat AI</h1>
+
+            <p>
+                Isi materi manfaat dapat kamu ubah di sini.
+            </p>
+
+            <button class="button back-btn">
+                Kembali ke Beranda
+            </button>
+
         </div>
 
-        <!-- KOLOM PILIHAN 4 -->
-        <div class="card">
-            <h3>Masa Depan</h3>
-            <p>Prediksi perkembangan teknologi AI di masa depan.</p>
+    </section>
+
+    <!-- PENERAPAN -->
+    <section id="penerapan" class="page">
+
+        <div class="box">
+
+            <h1>⚙️ Penerapan AI</h1>
+
+            <p>
+                Isi materi penerapan dapat kamu ubah di sini.
+            </p>
+
+            <button class="button back-btn">
+                Kembali ke Beranda
+            </button>
+
         </div>
 
-    </div>
+    </section>
 
-    <footer>
-        © 2026 Web Pengenalan
-    </footer>
+    <!-- MASA DEPAN -->
+    <section id="masaDepan" class="page">
+
+        <div class="box">
+
+            <h1>🚀 Masa Depan AI</h1>
+
+            <p>
+                Isi materi masa depan dapat kamu ubah di sini.
+            </p>
+
+            <button class="button back-btn">
+                Kembali ke Beranda
+            </button>
+
+        </div>
+
+    </section>
 
 </div>
+
+<script src="script.js"></script>
 
 </body>
 </html>
